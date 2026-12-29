@@ -1,0 +1,99 @@
+{
+  "slug": "do-i-have-to-floss-or-can-i-use-another-cleaner-between-my-teeth",
+  "title": "Do I have to floss, or can I use another cleaner between my teeth?",
+  "description": "A patient handout draft explaining daily between-the-teeth cleaning options, how they differ, and when to ask a dental professional which tool fits your mouth.",
+  "service": "preventive-care",
+  "sections": [
+    [
+      "Why cleaning between teeth matters",
+      "Brushing cleans the outside surfaces of teeth, but it does not clean every narrow space between them very well. The main goal of between-the-teeth cleaning is to remove plaque and food that brushing may miss. When plaque stays in place, it can harden into tartar and irritate the gums. Over time, that can contribute to gingivitis and more serious gum disease. Cleaning between your teeth every day is part of basic oral hygiene, not an extra step only for people with special problems. The key idea is simple: if you have spaces between your teeth, those spaces need attention too. The exact tool matters less than whether you can use it correctly and consistently each day."
+    ],
+    [
+      "Floss is one option, not the only option",
+      "You do not have to use floss if another between-the-teeth cleaner works better for you. The National Institute of Dental and Craniofacial Research and MedlinePlus both describe several choices, including dental floss, floss holders, floss threaders, special brushes, wooden or plastic picks recommended by a dental professional, and a water flosser. The American Dental Association notes that floss may be a better fit for tight spaces, while interdental brushes may fit people with larger spaces or periodontitis. In other words, the right choice depends on your mouth, your hands, and the way your teeth are arranged. A tool that you can use every day is usually more practical than a tool you avoid because it feels awkward or hard to control."
+    ],
+    [
+      "What the evidence can and cannot say",
+      "It is helpful to know that the research does not show one single best cleaner for every person. The ADA cites a 2019 Cochrane review and notes limits in the evidence: there were no randomized controlled trials for interproximal cavities, and only a few studies looked at periodontitis. The review suggested that floss or interdental brushes may reduce plaque or gingivitis compared with brushing alone, and interdental brushes may be more effective than floss in some situations, but many studies were short term. That means the safest patient message is not that floss is the only correct option. A more accurate message is that daily between-the-teeth cleaning matters, and the best tool is the one that fits your mouth and that you can use well."
+    ],
+    [
+      "How to choose a cleaner that fits your mouth",
+      "A practical way to decide is to think about the spaces between your teeth and what feels realistic at home. Floss can be useful where teeth are tightly spaced. Interdental brushes may be easier when there is more room between teeth. Some people do better with floss holders or threaders, especially if they have braces, bridges, or other dental work that makes regular flossing difficult. A water flosser may be a helpful option for some people, especially if it is easier to use than string floss. The most important planning suggestion is to choose a method you can use daily and to ask a dental professional how to use it correctly. If you already use a tool, bringing it to a visit can help the clinician check your technique and show you a better fit if needed."
+    ],
+    [
+      "When to bring up a concern with a dental professional",
+      "Talk with a dental professional if you are unsure which cleaner matches your mouth, if you have trouble reaching certain teeth, or if your current method feels painful or impossible to use well. It is also a good idea to ask about your options if your gums bleed regularly when you clean between your teeth, if you have noticeable gum swelling, or if you have been told you have gum disease, since different mouth conditions may call for different tools. Bleeding can happen when plaque is not removed well, but it should still be discussed if it keeps happening or does not improve with consistent home care. This handout is not meant to replace an exam or personalized instructions. The goal is to help you prepare for a conversation so you can leave with a method you can actually keep up with."
+    ]
+  ],
+  "checklist": [
+    "Bring your current toothbrush and any floss, picks, brushes, or water flosser attachments you already use.",
+    "Think about which teeth are hardest to clean and where your current method feels awkward.",
+    "If you have braces, bridges, or other dental work, mention that at the visit.",
+    "Ask which between-the-teeth cleaner fits the spaces in your mouth.",
+    "Ask the clinician to show you the technique step by step.",
+    "Use the chosen cleaner once a day unless your dental professional gives you different instructions for your situation."
+  ],
+  "sources": [
+    {
+      "title": "ADA: Floss",
+      "url": "https://www.ada.org/resources/ada-library/oral-health-topics/floss/"
+    },
+    {
+      "title": "NIDCR: Oral Hygiene",
+      "url": "https://www.nidcr.nih.gov/health-info/oral-hygiene?trk=public_post-text"
+    },
+    {
+      "title": "MedlinePlus: Dental Health",
+      "url": "https://www.medlineplus.gov/dentalhealth.html"
+    },
+    {
+      "title": "ADA: Home Care",
+      "url": "https://www.ada.org/resources/ada-library/oral-health-topics/home-care"
+    }
+  ],
+  "generated": true,
+  "status": "draft",
+  "publishOn": "2026-12-29",
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "generation": {
+    "week": "2026-12-28",
+    "model": "gpt-5.4-mini",
+    "calls": 2,
+    "attempts": 2,
+    "usage": [
+      {
+        "input_tokens": 13645,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1084,
+        "output_tokens_details": {
+          "reasoning_tokens": 349
+        },
+        "total_tokens": 14729
+      },
+      {
+        "input_tokens": 1564,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1209,
+        "output_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "total_tokens": 2773
+      }
+    ]
+  }
+}
