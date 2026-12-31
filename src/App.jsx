@@ -261,8 +261,6 @@ function App({pathname="/"}) {
   const base = import.meta.env.BASE_URL;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [videoRequested, setVideoRequested] = useState(false);
-  const [videoManual, setVideoManual] = useState(false);
   const [contactStatus, setContactStatus] = useState({ type: "idle", message: "" });
   const [contactStartedAt, setContactStartedAt] = useState(() => Date.now());
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
@@ -347,15 +345,6 @@ function App({pathname="/"}) {
 
   useEffect(() => {
     if (!isHome || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const manual = window.matchMedia("(max-width: 720px)").matches || Boolean(navigator.connection?.saveData);
-    setVideoManual(manual);
-    if (manual) return;
-    const timer = window.setTimeout(() => setVideoRequested(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, [isHome]);
-
-  useEffect(() => {
-    if (!videoRequested) return;
     const video = heroVideoRef.current;
     if (!video) {
       return undefined;
@@ -397,7 +386,7 @@ function App({pathname="/"}) {
       video.removeEventListener("canplay", startVideo);
       events.forEach((eventName) => document.removeEventListener(eventName, startVideo));
     };
-  }, [videoRequested]);
+  }, [isHome]);
 
   const navLinks=navigation;
 
@@ -478,14 +467,13 @@ function App({pathname="/"}) {
         <video
           className="hero-video ready"
           aria-hidden="true"
-          autoPlay={videoRequested}
+          autoPlay
           muted
           loop
           playsInline
-          preload={videoRequested ? "metadata" : "none"}
+          preload="auto"
           poster={`${base}products-ocean.jpg`}
-          data-src={`${base}hero-video.mp4`}
-          src={videoRequested ? `${base}hero-video.mp4` : undefined}
+          src={`${base}hero-video.mp4`}
           ref={heroVideoRef}
           onPlay={(event) => {
             event.currentTarget.playbackRate = 0.6;
@@ -514,7 +502,7 @@ function App({pathname="/"}) {
 
           </div>
         </div>
-        <button type="button" className={`hero-video-control ${videoManual ? "data-saving" : ""}`} hidden={videoRequested} onClick={() => setVideoRequested(true)}>Play background video</button>
+
       </section>
 
       <section className="book-spotlight" id="book">
