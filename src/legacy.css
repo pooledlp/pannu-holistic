@@ -1531,3 +1531,9 @@
         .patient-questions a { text-decoration: underline; text-underline-offset: 3px; }
         .questions-cta { margin-top: 30px; }
       
+/* Keep the original background available without downloading it on compact screens. */
+.hero-video-control { display:none; position:absolute; right:16px; bottom:12px; z-index:5; border:1px solid #d4e6d7; border-radius:6px; background:#143f35; color:#fff; padding:7px 12px; font:inherit; font-size:12px; cursor:pointer; }
+.hero-video-control.data-saving { display:block; }
+@media(max-width:720px) { .hero-video-control { display:block; } }
+.hero-video-control[hidden] { display:none; }
+@media(prefers-reduced-motion:reduce) { .hero-video-control { display:none; } }
