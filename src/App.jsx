@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReviewTicker from "./components/ReviewFeed.jsx";
+import ContactVerification,{resetContactVerification} from "./components/ContactVerification.jsx";
 
 import Interior, {ResourceCards} from "./components/Interior.jsx";
 import {getPage, servicePages, navigation} from "./content/site.mjs";
@@ -283,7 +284,7 @@ function App({pathname="/"}) {
     setContactStartedAt(Date.now());
   }, []);
 
-  const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT || "https://formsubmit.co/ajax/info@pannuholistic.com";
+  const contactEndpoint = "/api/contact";
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -306,8 +307,7 @@ function App({pathname="/"}) {
       return;
     }
 
-    formData.append("_subject", "New website contact request");
-    formData.append("_captcha", "false");
+    if(!formData.get("cf-turnstile-response")){setContactStatus({type:"error",message:"Please finish the security verification, then try again."});return;}
 
     setIsSubmittingContact(true);
     setContactStatus({ type: "idle", message: "" });
@@ -317,8 +317,10 @@ function App({pathname="/"}) {
         method: "POST",
         headers: {
           Accept: "application/json",
+          "Content-Type":"application/json",
         },
-        body: formData,
+        body: JSON.stringify(Object.fromEntries(formData)),
+        signal: AbortSignal.timeout(20000),
       });
 
       if (!response.ok) {
@@ -330,6 +332,7 @@ function App({pathname="/"}) {
       setContactStatus({
         type: "success",
         message: "Thanks! Your message was sent successfully. We will reply soon.",
+        deliveryId: receipt.deliveryId,
       });
       form.reset();
       setContactStartedAt(Date.now());
@@ -339,6 +342,7 @@ function App({pathname="/"}) {
         message: "We could not send your message right now. Please call us at 415.755.5549.",
       });
     } finally {
+      resetContactVerification(form);
       setIsSubmittingContact(false);
     }
   };
@@ -813,7 +817,7 @@ function App({pathname="/"}) {
                   inputMode="tel"
                   required
                 />
-                <textarea name="message" aria-label="How can we help?" placeholder="How can we help?" required />
+                <textarea name="message" aria-label="How can we help?" placeholder="How can we help?" maxLength={2000} required />
                 <input
                   type="text"
                   name="website"
@@ -822,9 +826,11 @@ function App({pathname="/"}) {
                   aria-hidden="true"
                   className="hp-field"
                 />
+                <p className="form-help">Please keep medical records and sensitive health details out of this form. <a href="/privacy/">Privacy information</a></p>
+                <ContactVerification/>
                 <button type="submit" className="button button-light" disabled={isSubmittingContact}>{isSubmittingContact ? "Sending..." : "Send appointment request"}</button>
                 {contactStatus.type !== "idle" && (
-                  <p className={`contact-form-note ${contactStatus.type === "success" ? "contact-success" : "contact-error"}`} role="status">
+                  <p className={`contact-form-note ${contactStatus.type === "success" ? "contact-success" : "contact-error"}`} role="status" data-delivery-id={contactStatus.deliveryId}>
                     {contactStatus.message}
                   </p>
                 )}
